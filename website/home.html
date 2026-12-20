@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="buywise-app" content="1">
+  <meta name="description" content="Compare prices with delivery, warranties, returns and specs across stores. BuyWise keeps your shopping boards in Chrome.">
+  <meta name="theme-color" content="#00865f">
+  <title>BuyWise — Compare offers across stores | LKNZMZD</title>
+  <link rel="icon" href="bag.svg">
+  <link rel="stylesheet" href="home.css">
+  <script defer src="home.js"></script>
+</head>
+<body>
+<header><div class="shell nav">
+  <a class="brand" href="#top" aria-label="BuyWise home"><img src="bag.svg" alt=""><span>Buy<em>Wise</em><small>LKNZMZD</small></span></a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#demo" data-demo>Live demo</a><a href="#faq">FAQ</a></nav>
+  <div class="top-tools"><a href="@repo@" class="github" target="_blank" rel="noopener noreferrer" aria-label="BuyWise on GitHub">[Github] GitHub [ArrowUpRight]</a><button type="button" class="btn small dark" data-open="connect" id="link">[Plug] Connect extension</button></div>
+</div></header>
+<main id="top">
+  <section class="hero"><div class="shell split">
+    <div class="copy">
+      <div class="eyebrow"><span class="chrome"></span>Free Chrome extension</div>
+      <h1>Compare offers.<br><em>Buy smarter.<svg viewBox="0 0 340 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 19 Q119 -5 332 12 Q338 14 330 17 Q125 6 8 23Z" fill="#42cd94"/></svg></em></h1>
+      <p>Save products from different shops and compare prices, delivery, warranties and returns side by side.</p>
+      <div class="buttons">
+        <button type="button" class="btn primary" id="start" data-open="install">[Download] Get BuyWise</button>
+        <a class="btn secondary" href="#demo" data-demo>[CirclePlay] Try live demo</a>
+      </div>
+      <div class="trust">[ShieldCheck] Stored on your device <span></span> No account required</div>
+    </div>
+    <div class="stage">
+      <div class="dot-pattern" aria-hidden="true"></div>
+      <article class="compare" aria-label="Example headphone comparison">
+        <div class="card-title"><span class="icon">[Headphones]</span>Wireless headphones
+          <div class="arrows"><button type="button" aria-label="Previous pair" id="prev">[ChevronLeft]</button><button type="button" aria-label="Next pair" id="next">[ChevronRight]</button></div>
+        </div>
+        <div id="pair" aria-live="polite"></div>
+        <div class="preview-foot"><span>Sample offers</span><button type="button" class="link" data-demo>Full comparison [ArrowUpRight]</button></div>
+      </article>
+    </div>
+  </div></section>
+  <section id="how" class="shell section">
+    <div class="section-title"><span>How it works</span><h2>From open tabs to one shortlist.</h2></div>
+    <div class="steps">
+      <article><div>[BookmarkPlus]<b>01</b></div><h3>Save an offer</h3><p>Open BuyWise on a product page. Check the price, delivery and store terms before you save.</p></article>
+      <article><div>[Columns3]<b>02</b></div><h3>Compare the details</h3><p>Group offers on a board. Show just the differences to spot a longer warranty or a shorter return window.</p></article>
+      <article><div>[BadgeCheck]<b>03</b></div><h3>Check the total</h3><p>See which offer costs less with delivery included. Open the store from your board to confirm the final price.</p></article>
+    </div>
+  </section>
+  <section class="tools shell"><div><div class="eyeline">Extension shortcuts</div><h2>Your boards, one click away.</h2><p id="status">Connect once in Chrome to open saved comparisons from this page.</p></div>
+    <div class="quick">
+      <button type="button" data-action="dashboard">[LayoutDashboard] Open dashboard [ArrowUpRight]</button>
+      <button type="button" data-action="saved">[Bookmark] Saved products [ArrowUpRight]</button>
+      <button type="button" data-action="new">[Plus] New comparison [ArrowUpRight]</button>
+    </div>
+  </section>
+  <section class="shell section faq" id="faq">
+    <div class="section-title"><span>FAQ</span><h2>Common questions</h2></div>
+    <div>
+      <details><summary>How do I install BuyWise? [Plus]</summary><p>Download and extract the Chrome ZIP. In desktop Chrome, visit <code>chrome://extensions</code>, turn on Developer mode, select Load unpacked and choose the folder containing manifest.json. Pin BuyWise in your toolbar.</p><button class="link" data-open="install">Download &amp; instructions [ArrowRight]</button></details>
+      <details><summary>Which stores work with BuyWise? [Plus]</summary><p>BuyWise reads product information that shops include on their pages. Some stores leave out delivery or return terms. Check the selected variant and enter missing fields yourself. You can also add a product manually.</p></details>
+      <details><summary>How is the lowest total calculated? [Plus]</summary><p>BuyWise adds the item price and delivery. It highlights the lowest total only when the visible offers have complete prices in one currency. Taxes, coupons and extra fees can change the final amount at checkout.</p></details>
+      <details><summary>Can this website see my saved products? [Plus]</summary><p>No. The website can open the installed extension after you approve it. Your saved products, photos and notes stay in your browser. The demo has its own sample data. Use Settings in the extension to back up your boards or disconnect the website.</p></details>
+      <details><summary>Can I use BuyWise without an account? [Plus]</summary><p>Yes. Both the extension and the interactive demo work without registration. The extension stores snapshots locally. It does not update prices in the background.</p></details>
+    </div>
+  </section>
+</main>
+<footer><div class="shell"><a href="https://lknzmzd.xyz/" target="_blank" rel="noopener noreferrer">LKNZMZD [ArrowUpRight]</a><span>BuyWise v@version@</span><div><button data-open="privacy">Privacy</button><button data-open="install">Install</button><a href="@repo@" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer>
+<dialog id="install" aria-labelledby="install-title">
+  <button class="close" type="button" aria-label="Close" data-close>[X]</button>
+  <div class="icon">[Download]</div><h2 id="install-title">Get BuyWise for Chrome</h2>
+  <p>Version @version@ · Manual install for desktop Chrome 120+</p>
+  <a class="btn primary" id="download" href="downloads/@chrome@">[Download] Download Chrome ZIP</a>
+  <ol>
+    <li>Extract the ZIP to a folder you can keep.</li>
+    <li>Open <code>chrome://extensions</code> in Chrome and enable <strong>Developer mode</strong>.</li>
+    <li>Select <strong>Load unpacked</strong> and choose the folder containing <code>manifest.json</code>.</li>
+    <li>Pin BuyWise and open it on a product page to save an offer.</li>
+  </ol>
+  <button type="button" class="link" data-open="connect">Connect the website [ArrowRight]</button>
+</dialog>
+<dialog id="connect" aria-labelledby="connect-title">
+  <button class="close" type="button" aria-label="Close" data-close>[X]</button>
+  <div class="icon">[Plug]</div><h2 id="connect-title">Connect BuyWise</h2>
+  <div id="unlinked">
+    <p id="context">Use the same desktop Chrome profile for this page and BuyWise 1.1.</p>
+    <ol><li><button type="button" class="link" data-open="install">Install BuyWise</button> and pin it to the toolbar.</li>
+      <li>Keep this homepage open. Click the BuyWise icon in your toolbar.</li>
+      <li>Select <strong>Connect website</strong> in the popup, then close it. Your dashboard buttons will turn on.</li></ol>
+    <button class="btn primary" id="retry">[RefreshCw] Check connection</button>
+  </div>
+  <div id="linked" hidden><p>Connected in this Chrome profile. The website can open the extension without reading any of your saved offers.</p>
+    <div class="quick"><button data-action="dashboard">[LayoutDashboard] Open dashboard [ArrowUpRight]</button><button data-action="saved">[Bookmark] Saved products [ArrowUpRight]</button><button data-action="new">[Plus] New comparison [ArrowUpRight]</button></div>
+    <button type="button" class="link" id="disconnect">Disconnect website</button>
+  </div>
+  <p id="feedback" role="status"></p>
+</dialog>
+<dialog id="privacy" aria-labelledby="privacy-title"><button class="close" type="button" aria-label="Close" data-close>[X]</button>
+  <div class="icon">[ShieldCheck]</div><h2 id="privacy-title">Privacy</h2>
+  <p>The extension reads a product page when you open BuyWise. Confirmed offers, images and notes stay in Chrome's local extension storage. Backup files and CSV exports are unencrypted. Keep them private.</p>
+  <p>This site uses no analytics or ads. The hosting provider handles normal web requests. The demo uses separate local browser storage when available.</p>
+  <p>If you connect, this site remembers your extension ID. The extension remembers your approved website address. Website buttons can check the connection, open three fixed views, or disconnect. Your boards are never sent to the site.</p>
+  <p>Disconnect in the website connection menu or extension settings. Clearing site data removes the local ID and demo. Back up your boards before uninstalling BuyWise.</p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

@@ -1,0 +1,15 @@
+LKNZMZD BuyWise 1.1.0
+Local data and permissions
+
+Clicking BuyWise on a web page lets it read product information from the active tab. The popup can show the product link, store, name, amounts, currency, product specifications, warranty, return conditions and a locally readable product thumbnail. Review the link and remove any private query parameters or fragments before saving. Avoid entering sensitive information in notes.
+
+BuyWise saves confirmed offers, boards, images, user notes and the last selected currency to local extension storage in this Chrome profile. The standalone demo uses its own browser storage, or temporary memory if storage is unavailable. Neither version requires an account. There is no BuyWise server, analytics, advertising, background polling or remote code.
+
+The extension requests activeTab for access to the page you select, scripting to read product details on demand, and storage for the dashboard. It does not request persistent access to all sites. BuyWise does not fetch remote pictures. It can copy a readable, already loaded image, or you can select a local image.
+
+Clicking a shop link opens that site in a new tab. Your browser then connects to that site. The site's own practices apply.
+
+Delete an individual product through its menu, or clear all local data in Settings. Hiding an offer retains its data. JSON backups include all offers, links, notes and photos. CSV exports contain visible offer details without photos. Both formats are unencrypted. Keep these files private and delete unwanted copies separately.
+
+Website connection in version 1.1
+Only when you click Connect website in the toolbar popup, BuyWise stores that exact HTTPS origin in local extension storage and saves its extension ID in that site's local storage. Pairing another origin replaces the previous one. The website can check connection status, open three fixed local views and disconnect itself. Messages never return your products, notes, photos or backups. Disconnect in Settings to revoke access. The old site may retain an inactive ID until site data is cleared. Visiting the hosted website sends standard web requests to its hosting provider.

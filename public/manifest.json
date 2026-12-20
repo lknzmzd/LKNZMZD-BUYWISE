@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "120",
+  "name": "LKNZMZD BuyWise",
+  "version": "1.1.0",
+  "description": "Save products from different shops and compare delivered costs, specifications, warranties and return terms side by side.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_title": "Save to BuyWise",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "options_ui": {
+    "page": "index.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  },
+  "background": {
+    "service_worker": "link.js",
+    "type": "module"
+  },
+  "externally_connectable": {
+    "matches": [
+      "https://buywise.lknzmzd.com/*",
+      "https://lknzmzd-buywise.pages.dev/*",
+      "https://*.workers.dev/*"
+    ]
+  }
+}

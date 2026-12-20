@@ -1,0 +1,20 @@
+LKNZMZD BuyWise 1.1.0
+Local Chrome extension
+
+1. Extract the Chrome ZIP to a folder you can keep in place.
+2. Open chrome://extensions in desktop Chrome and enable Developer mode.
+3. Choose Load unpacked and select the extracted folder containing manifest.json.
+4. Pin BuyWise in Chrome's Extensions menu.
+5. On a product page, click BuyWise. Review the store, link, currency, selected variant, price, shipping, warranty and return terms. Scroll for specifications and notes.
+6. Choose a board or create one. Click Save product. Repeat in another shop on the same board.
+7. Click Dashboard to compare. Click a product name to edit. Click a linked store to revisit its offer.
+
+Use 0 for free shipping. Leave missing costs blank. Different currencies and incomplete totals disable lowest-cost highlighting. Offers are snapshots. Check the latest price and conditions at the store.
+
+Use Export to download visible offers as CSV. Use Settings to back up all boards and products to JSON before uninstalling. A restore replaces existing data after confirmation.
+
+Chrome installation reference
+https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked
+
+Website connection
+From your hosted BuyWise homepage, click the pinned BuyWise icon and choose Connect website. Close the popup. Use Open dashboard, Saved products or New comparison on the connected site. You can disconnect from the website or from Settings in the extension. Use the same Chrome profile for the website and extension. The downloaded offline website includes a demo and installation package. Pairing requires an approved HTTPS deployment.
