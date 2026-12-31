@@ -20,7 +20,9 @@ const html = (await plain('website/home.html'))
   .replaceAll('@repo@', repo)
   .replaceAll('@chrome@', chrome)
 const js = (await plain('website/home.js')).replace(/@([A-Z][A-Za-z0-9]+)@/g, icon)
-await writeFile('site/index.html', html)
+await writeFile('site/index.html', lknzmzdPublicSeo(html))
+await writeFile('site/robots.txt', "User-agent: *\nAllow: /\nSitemap: https://buywise.lknzmzd.com/sitemap.xml\n")
+await writeFile('site/sitemap.xml', "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://buywise.lknzmzd.com/</loc></url>\n</urlset>\n")
 await writeFile('site/home.js', js)
 for (const name of ['_headers', '404.html', 'home.css'])
   await copyFile('website/' + name, 'site/' + name)
@@ -72,3 +74,13 @@ for (const [key, arr] of Object.entries(files))
 if (!extracted['index.html'] || !extracted['_headers'] || !extracted['downloads/' + chrome])
   throw Error('Invalid Cloudflare output')
 console.log('Verified', Object.keys(files).length, 'site files.')
+
+
+// Public homepage metadata; never applied to demo, private, or workspace routes.
+function lknzmzdPublicSeo(html) {
+  const head = html.split(/<\/head>/i)[0];
+  const tags = [["name","author","Ilkin Azimzade"],["name","description","Compare prices and product details from different stores side by side. A LKNZMZD project by Ilkin Azimzade."],["property","og:type","website"],["property","og:site_name","LKNZMZD"],["property","og:title","LKNZMZD BuyWise"],["property","og:description","Compare prices and product details from different stores side by side. A LKNZMZD project by Ilkin Azimzade."],["property","og:url","https://buywise.lknzmzd.com/"],["name","twitter:card","summary"],["name","twitter:title","LKNZMZD BuyWise"],["name","twitter:description","Compare prices and product details from different stores side by side. A LKNZMZD project by Ilkin Azimzade."]];
+  const additions = tags.filter(([key, name]) => !new RegExp('\\b' + key + '\\s*=\\s*["\\\']' + name + '["\\\']', 'i').test(head)).map(([key, name, value]) => '<meta ' + key + '="' + name + '" content="' + value + '">');
+  if (!/\brel\s*=\s*["']canonical["']/i.test(head)) additions.push("<link rel=\"canonical\" href=\"https://buywise.lknzmzd.com/\">");
+  return html.replace(/<\/head>/i, () => additions.join('\n') + '\n</head>');
+}
